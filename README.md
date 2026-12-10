@@ -1,43 +1,44 @@
-# Multi-Agent AI Workshop — portfolio
+# Agent Workshop — Portfolio V2
 
-English, responsive, static portfolio with nine original screenshots, four original French ticket/agent reports, original-system architecture and a seven-view browser-only console simulation. The simulation supports success, one correction loop, developer failure, approval/rejection and restart with history. It does not run actual agents, call Copilot, execute Git, or use real SSE. The original backend is described, not deployed. The demonstration UI is an independent lightweight implementation inspired by the supplied React console; it does not reuse its React components.
+English, responsive, dependency-free static production site. The public workshop remains on Render; this portfolio does not run agents or call its API. The architecture diagram is interactive and the technical details are collapsible.
 
-## Quick start
+## Local preview
 
-Node.js 20+ (22 recommended). No dependencies needed to generate the static site:
+Node.js 20+ (22 recommended):
 
 ```sh
 node scripts/build.mjs
-```
-
-Serve `dist` with a local HTTP server, e.g. with Python installed:
-
-```sh
 python -m http.server 8080 --directory dist
 ```
 
-Visit http://localhost:8080. Alternatively use Vite:
+Open http://localhost:8080. Alternatively `npm ci && npm run dev` for Vite development (the production build does not need Vite). `npm run build` also uses the dependency-free builder.
 
-```sh
-npm install
-npm run dev
-```
+## Replace V1 and keep the existing Vercel URL
 
-Production build: `npm run build` (Vite) or `node scripts/build.mjs` (dependency-free).
+Use the existing portfolio Git repository and existing Vercel project. Do not create a new Vercel project. Save V1 in Git history or tag it first.
 
-## Vercel
+1. In your existing local repository, create `feat/portfolio-v2` from the production branch.
+2. Copy the contents of this archive into the repository root, including `.gitignore`. Do not replace `.git`. Remove the obsolete `public/reports/` and `public/screenshots/` directories from the working tree; they are not needed in V2. Retain any unrelated project settings you manage separately.
+3. Run `node scripts/build.mjs` and preview locally.
+4. Commit and push the branch; review the Vercel preview deployment if enabled.
+5. Merge into the existing Vercel production branch (often `main`). The existing production domain/alias remains attached to the same Vercel project.
 
-1. Review every screenshot and report for sensitive data before sharing. The supplied images and reports are included unchanged; identifiers, filenames, timestamps and project details can be visible. Remove/replace anything confidential. No original repository, tokens or runtime state are packaged. The screenshots cover different tickets, and the recorded case is VelibLLM-51p.
-2. Create a dedicated private GitHub repository and upload this project (exclude `dist` and `node_modules`).
-3. Import that repository in Vercel. Select Other framework preset, build command `node scripts/build.mjs`, output directory `dist`, install command `echo No dependencies required`. Deploy. The default Vercel URL is sufficient for a portfolio. Check plan terms before use.
-4. Open the deployed site on desktop/mobile and test all three scenarios, both human decisions and screenshot/report views. Add the URL to your CV only after confirming publication is appropriate.
+Configuration (unchanged from V1):
+- Framework preset: Other
+- Build command: `node scripts/build.mjs`
+- Output directory: `dist`
+- Install command: `echo No dependencies required`
+- Root directory: repository root (or retain existing root if monorepo)
+- No environment variables or secrets required.
 
-You can also deploy `dist/` to any static host. Relative paths are used for subdirectory hosting.
+Demo URL: https://multi-agent-workshop-demo.onrender.com/ (external tab, not iframe). Vercel project access and actual deployment have not been verified. Check the production URL and demo availability after deployment. Rollback: redeploy the previous production deployment from the existing Vercel project, or revert the merge.
 
-## Evidence / scope
+## Scope
 
-The real case study reports 3 additional tests, 9/9 passed and 0 build errors. These are reported host results, not independently rerun here. Existing NU1903 warnings are acknowledged. Final human approval is not documented. Original screenshots and agent reports are shown separately from synthetic demo events and illustrative diff. The actual source documentation says human checkpoint resume is supported; arbitrary crash continuation is not implemented.
+Source basis: supplied portfolio archive and workshop archive (feat-add-isolation-session-demo). Public demo uses real orchestration, simulated tickets and agent responses. Private real mode supports actual integrations and host verification; no claim that every real-mode scenario was independently tested. Public SQLite is ephemeral, worker is sequential, quotas are not distributed. Human checkpoint resume is not arbitrary crash recovery. IT incident and data pipeline use cases are proposed adaptations, not delivered features.
 
-## Personalize
+No original screenshots, reports, workshop source, credentials, personal contact links or runtime data are included. Add verified contact links in `index.html` if desired.
 
-Edit `index.html` About section to add your name, verified LinkedIn/GitHub links and a public CV if desired. No fabricated personal contact links are included. CSS is in `src/style.css`, simulation in `src/main.js`, assets under `public/`. No trackers or external assets are used.
+## Validation performed during generation
+
+Static build completed. Chromium rendering and interaction checks passed at 1440, 390 and 320 px widths using built HTML/CSS/JS loaded inline because browser navigation was blocked by the environment. Checks covered overflow, architecture buttons, expandable details, anchors, demo link targets and JavaScript errors. External Render availability and actual Vercel deployment were not tested.
